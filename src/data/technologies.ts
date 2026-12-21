@@ -1,68 +1,85 @@
+export type TechCategory = 'Land ownership' | 'Planting methods' | 'Livestock management' | 'Tools & machines';
+
 export interface Technology {
   id: string;
   name: string;
+  category: TechCategory;
   context: string;
   what: string;
   how: string;
   impact: string;
 }
 
+/**
+ * The seven key developments from the Topic 5.4 handout, grouped by the four
+ * areas Britain changed: land ownership, planting methods, livestock
+ * management, and tools. These changes worked together.
+ */
 export const secondAgTechnologies: Technology[] = [
   {
     id: 'enclosure',
     name: 'Enclosure Movement',
-    context: 'Britain, especially from the 18th century onward, through Enclosure Acts and private consolidation of land.',
-    what: 'The conversion of open-field and common lands into privately owned, fenced or hedged holdings.',
-    how: 'Scattered strips and shared grazing rights were replaced by consolidated private fields under clearer ownership and management.',
-    impact: 'Enabled more controlled investment in land improvement and farming methods, but also displaced some rural populations who lost access to common land.',
+    category: 'Land ownership',
+    context:
+      'Britain, during the long Second Agricultural Revolution (1600s to early 1800s), as open fields and common land were reorganized.',
+    what: 'The consolidation of scattered strips and common land into larger, privately controlled farms.',
+    how: 'Enclosed land was marked by hedges, fences, walls, or ditches—but the key idea is private control, not just the barriers. One owner now decided how a consolidated farm was used.',
+    impact:
+      'Enclosure changed who controlled land and made commercial, mechanized farming easier. Villagers who had relied on common land lost access to it.',
   },
   {
     id: 'norfolk',
     name: 'Norfolk Four-Course Rotation',
-    context: 'Developed and popularized in Britain, associated with improved mixed farming systems.',
-    what: 'A four-year rotation of wheat, turnips, barley, and clover across fields.',
-    how: 'Crops cycle so that nitrogen-fixing clover and livestock fodder crops replace the need to leave land fallow each year.',
-    impact: 'Improved soil fertility, increased livestock feed, and raised overall agricultural productivity without continuous fallowing.',
+    category: 'Planting methods',
+    context: 'A planting method (also called crop rotation) that spread on British farms during the Second Agricultural Revolution.',
+    what: 'A four-year cycle of wheat, turnips, barley, and clover moving across four fields.',
+    how: 'Each field grows a different crop each year. Turnips and clover feed livestock and help keep the soil fertile, so a field never has to sit empty to recover.',
+    impact: 'Kept soil fertile and reduced the need to leave land fallow, so more land stayed in production every year and output rose.',
   },
   {
     id: 'selective-breeding',
-    name: 'Selective Livestock Breeding',
-    context: 'Practiced more systematically during the Second Agricultural Revolution in Britain and elsewhere.',
-    what: 'Choosing breeding animals with desirable traits such as size, strength, milk yield, or wool quality.',
-    how: 'Farmers deliberately paired animals with useful characteristics so those traits became more common over generations.',
-    impact: 'Improved livestock quality and productivity, supporting greater meat, dairy, wool, and draft-animal output.',
+    name: 'Selective Breeding',
+    category: 'Livestock management',
+    context: 'A change in livestock management as farmers took deliberate control of which animals reproduced.',
+    what: 'Breeding animals for useful traits.',
+    how: 'Farmers selected for size, faster growth, meat, milk, wool, and feed efficiency, pairing animals with those traits so they became more common in later generations.',
+    impact: 'Produced bigger, faster-growing animals that gave more meat, milk, and wool from the same feed—more food per animal.',
   },
   {
     id: 'seed-drill',
     name: 'Seed Drill',
-    context: 'Associated with Jethro Tull in early 18th-century Britain.',
-    what: 'A machine that planted seeds in regular rows at more consistent depths.',
-    how: 'Instead of broadcasting seed by hand, the drill placed seed in controlled lines, improving spacing and germination conditions.',
-    impact: 'Reduced seed waste and improved planting efficiency, contributing to higher and more reliable crop stands.',
+    category: 'Tools & machines',
+    context: 'An early Second Agricultural Revolution tool that replaced scattering seed by hand.',
+    what: 'A device that planted seeds in rows.',
+    how: 'Instead of broadcasting seed across a field, the drill dropped seed into evenly spaced rows at a steady depth.',
+    impact: 'Reduced wasted seed and produced better germination and easier weeding, so more of each planting became harvestable grain.',
   },
   {
     id: 'reaper',
     name: 'Reaper',
-    context: 'Nineteenth-century mechanization of harvest work, building on earlier agricultural innovation.',
-    what: 'A machine that cut and gathered grain crops during harvest.',
-    how: 'Mechanized cutting replaced much of the slow, labor-intensive hand harvesting with scythes or sickles.',
-    impact: 'Greatly increased harvesting efficiency and reduced the labor needed to bring grain crops in quickly.',
+    category: 'Tools & machines',
+    context: 'Part of the mechanization of harvest work during the Second Agricultural Revolution.',
+    what: 'A machine that cut crops more quickly than hand harvesting.',
+    how: 'A moving blade cut standing grain as the machine was pulled across the field, replacing the slow work of scythes and sickles.',
+    impact: 'Harvests finished faster with fewer workers—more food per worker, which meant fewer farm hands were needed.',
   },
   {
     id: 'threshing',
     name: 'Threshing Machine',
-    context: 'Part of the broader mechanization of grain processing during the Second Agricultural Revolution.',
-    what: 'A machine that separated grain from harvested stalks and other plant material.',
-    how: 'Mechanical action replaced much of the heavy hand threshing traditionally done with flails.',
-    impact: 'Reduced the labor required for threshing and sped up preparation of grain for storage and sale.',
+    category: 'Tools & machines',
+    context: 'Mechanized the step that followed harvest, traditionally done by hand with flails.',
+    what: 'A machine that separated grain from the stalks.',
+    how: 'Harvested stalks were fed into the machine, which beat the grain loose and separated it from the straw.',
+    impact: 'Removed a heavy, labor-intensive job from the farm calendar and sped grain toward storage and market.',
   },
   {
     id: 'mouldboard',
     name: 'Mouldboard Plow',
-    context: 'Improved plow designs became more widely used as farmers invested in field preparation.',
-    what: 'A plow that cuts into soil and turns it over using a curved mouldboard.',
-    how: 'The blade slices the soil while the mouldboard lifts and overturns it, burying weeds and loosening the seedbed.',
-    impact: 'Helped prepare fields more effectively for cultivation and supported more productive planting.',
+    category: 'Tools & machines',
+    context: 'An improved plow design used as farmers invested more in preparing fields.',
+    what: 'A plow that turned the soil to prepare it for planting.',
+    how: 'The blade cut into the ground while the curved mouldboard lifted and turned the soil over, burying weeds and loosening the seedbed.',
+    impact: 'Prepared fields more thoroughly and more quickly, supporting the other planting improvements.',
   },
 ];
 
@@ -71,18 +88,53 @@ export type CropId = 'wheat' | 'turnips' | 'barley' | 'clover';
 export interface NorfolkCrop {
   id: CropId;
   name: string;
+  kind: 'Grain' | 'Fodder';
   role: string;
+  soil: string;
   color: string;
+  ink: string;
 }
 
 export const norfolkCrops: NorfolkCrop[] = [
-  { id: 'wheat', name: 'Wheat', role: 'Staple grain crop grown for human food.', color: '#D5AA55' },
-  { id: 'turnips', name: 'Turnips', role: 'Provide winter fodder for livestock.', color: '#7BA05B' },
-  { id: 'barley', name: 'Barley', role: 'Important grain crop for food and feed.', color: '#C4A35A' },
-  { id: 'clover', name: 'Clover', role: 'Livestock fodder that replenishes soil nitrogen through nitrogen fixation.', color: '#355E46' },
+  {
+    id: 'wheat',
+    name: 'Wheat',
+    kind: 'Grain',
+    role: 'Staple grain harvested for bread.',
+    soil: 'Draws on the fertility built up by the previous clover year.',
+    color: '#D5AA55',
+    ink: '#2c2418',
+  },
+  {
+    id: 'turnips',
+    name: 'Turnips',
+    kind: 'Fodder',
+    role: 'Root crop fed to livestock through the winter.',
+    soil: 'Replaces a bare fallow year; weeding between rows keeps the field clean.',
+    color: '#7BA05B',
+    ink: '#fffdf8',
+  },
+  {
+    id: 'barley',
+    name: 'Barley',
+    kind: 'Grain',
+    role: 'Second grain crop for food, feed, and brewing.',
+    soil: 'Follows turnips on a clean, worked field.',
+    color: '#C4A35A',
+    ink: '#2c2418',
+  },
+  {
+    id: 'clover',
+    name: 'Clover',
+    kind: 'Fodder',
+    role: 'Grazed or cut for livestock feed.',
+    soil: 'Keeps the soil fertile (clover returns nitrogen to the soil) so wheat can follow.',
+    color: '#355E46',
+    ink: '#fffdf8',
+  },
 ];
 
-/** Year 1 arrangement; subsequent years rotate left by yearIndex */
+/** Year 1 arrangement; subsequent years rotate so each field moves to the next crop in the cycle */
 export const norfolkYear1: CropId[] = ['wheat', 'turnips', 'barley', 'clover'];
 
 export function getNorfolkYear(yearIndex: number): CropId[] {

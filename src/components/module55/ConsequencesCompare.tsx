@@ -1,76 +1,76 @@
+import { CauseEffectChain, type ChainStep } from '../shared/CauseEffectChain';
+import { environmentalConsequences, positiveConsequences, socialConsequences } from '../../data/greenRevolution';
+
+const fertilizerChain: ChainStep[] = [
+  { id: 'f1', label: 'Heavy fertilizer use', detail: 'Farmers apply large amounts of chemical fertilizer so HYV crops can grow quickly and fields can be cropped more than once a year.' },
+  { id: 'f2', label: 'Chemical runoff', detail: 'Rain and irrigation water wash nutrients the plants did not absorb off the fields and into ditches, streams, and rivers.' },
+  { id: 'f3', label: 'Water pollution', detail: 'Downstream water carries excess nutrients; wells and rivers used by villages are affected.' },
+  { id: 'f4', label: 'Eutrophication & ecosystem damage', detail: 'Excess nutrients feed algae blooms that strip oxygen from the water, killing fish and damaging aquatic ecosystems.' },
+];
+
+const irrigationChain: ChainStep[] = [
+  { id: 'i1', label: 'Heavy irrigation', detail: 'Water is pumped from wells and groundwater or delivered by canals to keep HYV crops supplied on schedule.' },
+  { id: 'i2', label: 'Groundwater depletion & poor drainage', detail: 'Aquifers are drawn down faster than rain refills them, while water that is applied but not drained sits in the soil.' },
+  { id: 'i3', label: 'Evaporation & salt accumulation', detail: 'As standing water evaporates, the salts it carried are left behind near the surface, and waterlogged roots suffer.' },
+  { id: 'i4', label: 'Soil salinization', detail: 'Salt builds up in the soil, reducing long-term soil productivity—the land that fed the boom becomes harder to farm.' },
+];
+
+const pesticideChain: ChainStep[] = [
+  { id: 'p1', label: 'Intensive pesticide & herbicide use', detail: 'Uniform fields of one variety are vulnerable to pests, so chemical protection is applied repeatedly.' },
+  { id: 'p2', label: 'Damage to non-target species', detail: 'Pollinators, soil life, birds, and fish are harmed alongside the pests.' },
+  { id: 'p3', label: 'Resistance in pests & weeds', detail: 'Survivors breed, so the chemicals work less well over time and farmers need more of them.' },
+];
+
 export function ConsequencesCompare() {
   return (
     <div>
+      <p style={{ marginBottom: '1rem' }}>
+        The Green Revolution had positive and negative consequences for both human populations and the environment.
+        Weigh them side by side.
+      </p>
       <div className="compare-cols">
         <div className="compare-cols__pos">
           <h4>Positive consequences</h4>
           <p>
-            <strong>Human</strong>
+            <strong>Food supply and security</strong>
           </p>
           <ul>
-            <li>Increased food supply</li>
-            <li>Improved food security</li>
-            <li>Reduced risk of famine in some regions</li>
-          </ul>
-          <p>
-            <strong>Economic</strong>
-          </p>
-          <ul>
-            <li>Greater agricultural productivity</li>
-            <li>Increased marketable surplus</li>
-            <li>Improved production capacity</li>
+            {positiveConsequences.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
           </ul>
         </div>
         <div className="compare-cols__neg">
           <h4>Negative consequences</h4>
           <p>
-            <strong>Environmental</strong>
+            <strong>Unequal social and economic effects</strong>
           </p>
           <ul>
-            <li>Chemical runoff & water pollution</li>
-            <li>Soil salinization</li>
-            <li>Groundwater depletion</li>
-            <li>Loss of biodiversity</li>
-            <li>Monoculture & pest vulnerability</li>
+            {socialConsequences.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
           </ul>
-          <p>
-            <strong>Social & economic</strong>
+          <p style={{ marginTop: '0.75rem' }}>
+            <strong>Environmental costs</strong>
           </p>
           <ul>
-            <li>Unequal access to technology</li>
-            <li>Higher costs for small farmers</li>
-            <li>Dependence on costly seeds & inputs</li>
-            <li>Possible labor displacement</li>
-            <li>Gender inequalities</li>
+            {environmentalConsequences.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
           </ul>
         </div>
       </div>
 
-      <h4 style={{ marginTop: '1.5rem' }}>Environmental cause-and-effect</h4>
-      <div className="flow" aria-label="Fertilizer runoff chain">
-        {['Heavy fertilizer use', 'Chemical runoff', 'Water pollution', 'Ecosystem damage'].map((s, i, arr) => (
-          <span key={s} style={{ display: 'contents' }}>
-            <span className="flow__step">{s}</span>
-            {i < arr.length - 1 && <span className="flow__arrow">→</span>}
-          </span>
-        ))}
-      </div>
-      <div className="flow" aria-label="Irrigation salinization chain">
-        {['Intensive irrigation', 'Evaporation & salt buildup', 'Soil salinization', 'Lower long-term productivity'].map(
-          (s, i, arr) => (
-            <span key={s} style={{ display: 'contents' }}>
-              <span className="flow__step">{s}</span>
-              {i < arr.length - 1 && <span className="flow__arrow">→</span>}
-            </span>
-          ),
-        )}
-      </div>
+      <h4 style={{ marginTop: '1.5rem' }}>Environmental cause-and-effect — click each step</h4>
+      <CauseEffectChain steps={fertilizerChain} ariaLabel="Fertilizer runoff chain" tone="risk" intro="Chain 1 — Fertilizers" />
+      <CauseEffectChain steps={irrigationChain} ariaLabel="Irrigation salinization chain" tone="risk" intro="Chain 2 — Irrigation" />
+      <CauseEffectChain steps={pesticideChain} ariaLabel="Pesticide resistance chain" tone="risk" intro="Chain 3 — Pesticides" />
 
-      <div className="callout callout--risk">
-        <strong>Gender inequalities: </strong>
-        Unequal access to land ownership, credit, training, and agricultural resources can prevent some women farmers
-        from benefiting equally from Green Revolution technologies. These patterns vary by place and should not be
-        assumed identical in every country.
+      <div className="callout callout--info">
+        <strong>The same changes, both directions. </strong>
+        The technologies that raised yields also drove many of the biggest environmental costs—especially water
+        depletion, pollution, and biodiversity loss. And more food production can raise carrying capacity without
+        solving hunger, because food security also depends on access and distribution.
       </div>
     </div>
   );

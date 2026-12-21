@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 
 const KEY = 'seeds-of-change-progress';
 
@@ -20,11 +20,9 @@ function read(): ProgressState {
 }
 
 export function useProgress() {
-  const [progress, setProgress] = useState<ProgressState>(defaultState);
-
-  useEffect(() => {
-    setProgress(read());
-  }, []);
+  const [progress, setProgress] = useState<ProgressState>(() =>
+    typeof window === 'undefined' ? defaultState : read(),
+  );
 
   const persist = useCallback((next: ProgressState) => {
     setProgress(next);

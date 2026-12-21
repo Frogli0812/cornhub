@@ -4,16 +4,15 @@ import { Glossary } from './components/layout/Glossary';
 import { Footer } from './components/layout/Footer';
 import { Hero } from './components/home/Hero';
 import { FollowTheWheat } from './components/home/FollowTheWheat';
-import { Module53 } from './components/module53/Module53';
 import { Module54 } from './components/module54/Module54';
 import { Module55 } from './components/module55/Module55';
 import { APChallenge } from './components/challenge/APChallenge';
 import { useProgress } from './hooks/useProgress';
 
-const SECTION_IDS = ['home', 'topic-53', 'topic-54', 'topic-55', 'ap-challenge'];
+const SECTION_IDS = ['home', 'topic-54', 'topic-55', 'ap-challenge'];
 
 export default function App() {
-  const { progress, markVisited } = useProgress();
+  const { progress, markVisited, resetProgress } = useProgress();
 
   useEffect(() => {
     function onScroll() {
@@ -31,16 +30,19 @@ export default function App() {
 
   return (
     <>
-      <Navbar />
+      <Navbar visited={progress.visited} />
       <main className="site-main">
         <Hero />
         <FollowTheWheat />
-        <Module53 />
         <Module54 />
         <Module55 />
         <APChallenge />
       </main>
-      <Footer visitedCount={progress.visited.length} totalSections={SECTION_IDS.length} />
+      <Footer
+        visitedCount={progress.visited.length}
+        totalSections={SECTION_IDS.length}
+        onResetProgress={resetProgress}
+      />
       <Glossary />
     </>
   );

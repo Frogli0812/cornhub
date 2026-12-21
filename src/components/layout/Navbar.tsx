@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Check, Menu, X } from 'lucide-react';
 
 const links = [
-  { href: '#home', label: 'Home' },
-  { href: '#topic-53', label: '5.3 Origins' },
-  { href: '#topic-54', label: '5.4 Second Rev.' },
-  { href: '#topic-55', label: '5.5 Green Rev.' },
-  { href: '#ap-challenge', label: 'AP Challenge' },
+  { href: '#home', label: 'Home', short: 'Home' },
+  { href: '#topic-54', label: '5.4 Second Agricultural Revolution', short: '5.4 Second Ag. Rev.' },
+  { href: '#topic-55', label: '5.5 Green Revolution', short: '5.5 Green Rev.' },
+  { href: '#ap-challenge', label: 'AP Challenge', short: 'AP Challenge' },
 ];
 
-export function Navbar() {
+interface Props {
+  visited?: string[];
+}
+
+export function Navbar({ visited = [] }: Props) {
   const [active, setActive] = useState('#home');
   const [open, setOpen] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -42,6 +45,9 @@ export function Navbar() {
     setActive(href);
   }
 
+  const learningLinks = links.filter((l) => l.href !== '#home');
+  const visitedCount = learningLinks.filter((l) => visited.includes(l.href.slice(1))).length;
+
   return (
     <>
       <div className="reading-progress" style={{ width: `${progress}%` }} aria-hidden />
@@ -61,17 +67,41 @@ export function Navbar() {
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
           <ul id="main-nav-links" className={`navbar__links${open ? ' is-open' : ''}`}>
-            {links.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className={`navbar__link${active === link.href ? ' is-active' : ''}`}
-                  onClick={() => handleClick(link.href)}
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
+            {links.map((link) => {
+              const isVisited = link.href !== '#home' && visited.includes(link.href.slice(1));
+              return (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    className={`navbar__link${active === link.href ? ' is-active' : ''}${isVisited ? ' is-visited' : ''}`}
+                    onClick={() => handleClick(link.href)}
+                    aria-current={active === link.href ? 'location' : undefined}
+                  >
+                    <span className="navbar__link-full">{link.label}</span>
+                    <span className="navbar__link-short">{link.short}</span>
+                    {isVisited && (
+                      <span className="navbar__visited" title="Section visited">
+                        <Check size={10} aria-hidden />
+                        <span className="sr-only">visited</span>
+                      </span>
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+            <li className="navbar__progress" aria-label="Section progress">
+              <span className="navbar__progress-dots" aria-hidden>
+                {learningLinks.map((l) => (
+                  <span
+                    key={l.href}
+                    className={`navbar__dot${visited.includes(l.href.slice(1)) ? ' is-done' : ''}`}
+                  />
+                ))}
+              </span>
+              <span className="navbar__progress-text">
+                {visitedCount}/{learningLinks.length} sections
+              </span>
+            </li>
           </ul>
         </div>
       </nav>

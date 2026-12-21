@@ -1,96 +1,143 @@
-export interface RegionProfile {
-  id: string;
+/**
+ * Topic 5.5 data drawn from the course handout: the five technologies,
+ * positive and negative consequences, and the factors that made adoption uneven.
+ */
+
+export interface GreenTech {
+  id: 'hyv' | 'fertilizer' | 'pesticide' | 'irrigation' | 'mechanization';
   name: string;
-  summary: string;
-  characteristics: string[];
-  factors: {
-    hyvAdoption: string;
-    irrigation: string;
-    infrastructure: string;
-    research: string;
-    financialAccess: string;
-    challenges: string;
-  };
-  passage: string;
+  purpose: string;
+  detail: string;
+  dependency: string;
+  cost: string;
 }
 
-export const greenRevolutionRegions: RegionProfile[] = [
+export const greenTechnologies: GreenTech[] = [
   {
-    id: 'mexico',
-    name: 'Mexico',
-    summary:
-      'An early center of improved wheat research and adoption, where suitable conditions and supporting infrastructure helped high-yield varieties take hold.',
-    characteristics: [
-      'Early development and adoption of improved wheat varieties',
-      'Agricultural research focused on higher-yielding crops',
-      'Suitable growing conditions in key production areas',
-      'Supporting agricultural infrastructure that helped technologies spread',
-    ],
-    factors: {
-      hyvAdoption: 'Early and relatively strong for improved wheat',
-      irrigation: 'Available in key wheat-producing regions',
-      infrastructure: 'Research and extension support aided adoption',
-      research: 'Important early role in improved wheat breeding',
-      financialAccess: 'More accessible for farmers in supported regions',
-      challenges: 'Uneven benefits and environmental management needs',
-    },
-    passage:
-      'Mexico became an early testing ground for improved wheat varieties. Agricultural researchers worked to develop crops that could produce higher yields under favorable conditions. In regions where irrigation, fertilizers, and supporting infrastructure were available, farmers could adopt these technologies more quickly. Mexico’s experience shows how technological innovation can expand food production when growing conditions and institutional support align—yet adoption still varied by place and farm capacity.',
+    id: 'hyv',
+    name: 'High-yield variety (HYV) seeds',
+    purpose: 'Produce more crops per unit of land.',
+    detail:
+      'Developed through selective breeding—so the original Green Revolution was not GMO agriculture. HYV grains put more of their growth into grain and respond strongly to fertilizer and water.',
+    dependency: 'Reach their potential only with enough nutrients and water, so they pull the rest of the package along.',
+    cost: 'Seed must often be purchased each season—a recurring cost.',
   },
   {
-    id: 'india',
-    name: 'India',
-    summary:
-      'High-yield wheat expanded rapidly in irrigated states such as Punjab and Haryana, supported by inputs, policy, and investment—alongside lasting tradeoffs.',
-    characteristics: [
-      'Adoption of high-yield wheat varieties, especially in Punjab and Haryana',
-      'Expansion of irrigation systems in key agricultural regions',
-      'Use of fertilizers and other supporting agricultural inputs',
-      'Government policies and agricultural investment that encouraged adoption',
-      'Increased food production with environmental and socioeconomic tradeoffs',
-    ],
-    factors: {
-      hyvAdoption: 'Rapid in irrigated wheat belts such as Punjab and Haryana',
-      irrigation: 'Critical enabling factor in leading regions',
-      infrastructure: 'Roads, markets, and input supply supported expansion',
-      research: 'National and international research partnerships',
-      financialAccess: 'Stronger where credit and subsidies reached farmers',
-      challenges: 'Groundwater stress, chemical dependence, and unequal access',
-    },
-    passage:
-      'In India, high-yield wheat varieties spread especially quickly in states such as Punjab and Haryana, where irrigation systems and agricultural inputs were more available. Government policies and investment helped farmers obtain seeds, fertilizers, and water. Food production rose substantially in these regions. At the same time, intensive irrigation and chemical use created environmental pressures, and not all farmers could equally afford the new package of technologies. India’s Green Revolution experience illustrates both rapid productivity gains and uneven social and ecological costs.',
+    id: 'fertilizer',
+    name: 'Fertilizers',
+    purpose: 'Add nutrients to help crops grow.',
+    detail: 'Chemical inputs that feed the hungry HYV plants and make multiple cropping possible on the same field.',
+    dependency: 'Most useful where HYV seeds and irrigation are also in use.',
+    cost: 'Recurring purchase; runoff causes water pollution and eutrophication.',
   },
   {
-    id: 'ssa',
-    name: 'Sub-Saharan Africa',
-    summary:
-      'Adoption has been more uneven across countries, crops, and environments—shaped by irrigation limits, infrastructure, credit, and diverse local conditions.',
-    characteristics: [
-      'More uneven adoption across countries and agricultural systems',
-      'Limited irrigation in many areas',
-      'Infrastructure and transportation constraints',
-      'Limited access to credit and agricultural inputs in many places',
-      'Diverse environmental conditions and local crop requirements',
-      'Challenges in research, distribution, and investment',
-    ],
-    factors: {
-      hyvAdoption: 'Uneven; varies widely by country, crop, and locality',
-      irrigation: 'Limited in many farming systems',
-      infrastructure: 'Transport and market access often constrain inputs and sales',
-      research: 'Needs often mismatched to diverse local crops and environments',
-      financialAccess: 'Credit and input markets frequently limited',
-      challenges: 'Heterogeneous climates, crops, institutions, and investment gaps',
-    },
-    passage:
-      'Across Sub-Saharan Africa, Green Revolution technologies did not spread uniformly. Many farming systems have limited irrigation, and infrastructure or transportation constraints can make seeds, fertilizers, and markets harder to reach. Access to credit and agricultural inputs varies widely. Importantly, Sub-Saharan Africa is not a single agricultural region: climates, soils, staple crops, and institutions differ from country to country and even within countries. Challenges in research, distribution, and investment have made outcomes highly place-specific rather than a single continental pattern.',
+    id: 'pesticide',
+    name: 'Pesticides',
+    purpose: 'Protect crops from pests.',
+    detail: 'Dense, uniform fields of one variety are attractive to pests, so chemical protection became part of the package.',
+    dependency: 'Demand rises as fields become larger and more uniform.',
+    cost: 'Recurring purchase; damage to non-target species and resistance in pests and weeds.',
+  },
+  {
+    id: 'irrigation',
+    name: 'Irrigation',
+    purpose: 'Supply water to farmland.',
+    detail: 'Water from dams, canals, pumps, wells, and groundwater lets farmers plant on schedule and grow in the dry season.',
+    dependency: 'The single most important condition—gains concentrated in irrigated regions.',
+    cost: 'Groundwater depletion, salinization, and waterlogging from poor drainage.',
+  },
+  {
+    id: 'mechanization',
+    name: 'Mechanized farming',
+    purpose: 'Use machines to improve efficiency.',
+    detail:
+      'Tractors, threshers, harvesters, and pumps increased labor productivity and made planting and harvest happen on time.',
+    dependency: 'Requires capital to buy and fuel; pays off most on larger, consolidated farms.',
+    cost: 'Reduced labor needs, contributing to rural unemployment; more fossil fuel use and greenhouse-gas emissions.',
   },
 ];
 
-export const comparisonFactors = [
-  { key: 'hyvAdoption' as const, label: 'HYV adoption' },
-  { key: 'irrigation' as const, label: 'Irrigation' },
-  { key: 'infrastructure' as const, label: 'Infrastructure' },
-  { key: 'research' as const, label: 'Agricultural research' },
-  { key: 'financialAccess' as const, label: 'Financial access' },
-  { key: 'challenges' as const, label: 'Major challenges' },
+export const positiveConsequences = [
+  'More dependable harvests where irrigation and inputs were available',
+  'Higher yields per hectare—farmers got more grain from the same land',
+  'Multiple cropping increased annual production',
+  'Lower famine risk in some countries',
+  'Greater food self-sufficiency',
+  'Less dependence on imports or emergency aid',
+];
+
+export const socialConsequences = [
+  'Wealthier farmers usually benefited most because they could afford the full package',
+  'Small farmers often took on debt because seeds, chemicals, and machinery had recurring costs',
+  'Farms often became larger and more consolidated',
+  'Machinery reduced labor needs, contributing to rural unemployment and rural-to-urban migration',
+  'Gains were concentrated in irrigated, well-connected regions',
+];
+
+export const environmentalConsequences = [
+  'Groundwater depletion from heavy irrigation',
+  'Salinization and waterlogging from poor drainage',
+  'Fertilizer runoff causing water pollution and eutrophication',
+  'Pesticide and herbicide damage to non-target species, plus resistance in pests and weeds',
+  'Soil degradation, erosion, and compaction',
+  'Biodiversity loss and genetic erosion when local varieties were replaced',
+  'More fossil fuel use and more greenhouse-gas emissions',
+];
+
+/** The four conditions the handout says adoption depended on */
+export interface AdoptionFactor {
+  id: 'capital' | 'infrastructure' | 'government' | 'environment';
+  label: string;
+  question: string;
+  yes: string;
+  no: string;
+}
+
+export const adoptionFactors: AdoptionFactor[] = [
+  {
+    id: 'capital',
+    label: 'Capital',
+    question: 'Can the farm afford the full package—seeds, chemicals, and machinery—every season?',
+    yes: 'Wealthier farmers could buy the whole package and capture most of the gains.',
+    no: 'Small farmers had to borrow for recurring costs, and debt followed when harvests or prices disappointed.',
+  },
+  {
+    id: 'infrastructure',
+    label: 'Infrastructure',
+    question: 'Is the farm connected by roads, markets, and supply chains for inputs?',
+    yes: 'Well-connected regions received inputs on time and sold surplus grain at good prices.',
+    no: 'Remote farms struggled to obtain fertilizer and seed or to move grain to market.',
+  },
+  {
+    id: 'government',
+    label: 'Government support',
+    question: 'Do policies, subsidies, and extension services back the new methods?',
+    yes: 'Government support lowered the cost and risk of trying the package.',
+    no: 'Without support, the package stayed out of reach for most farmers.',
+  },
+  {
+    id: 'environment',
+    label: 'Environment (irrigation)',
+    question: 'Is reliable irrigation available from dams, canals, wells, or groundwater?',
+    yes: 'Irrigated land delivered the dependable harvests that made HYVs worthwhile.',
+    no: 'Rain-fed farms saw smaller, riskier gains, because HYVs need water to perform.',
+  },
+];
+
+export interface SortStatement {
+  id: string;
+  text: string;
+  answer: 'benefit' | 'cost';
+}
+
+/** Statements drawn from the handout for the who-gained / who-paid sort */
+export const sortStatements: SortStatement[] = [
+  { id: 's1', text: 'Grain production rose sharply and dependence on food aid fell', answer: 'benefit' },
+  { id: 's2', text: 'Small farmers took on debt for seeds, chemicals, and machinery', answer: 'cost' },
+  { id: 's3', text: 'More dependable harvests where irrigation and inputs were available', answer: 'benefit' },
+  { id: 's4', text: 'Machinery reduced labor needs, pushing rural workers toward cities', answer: 'cost' },
+  { id: 's5', text: 'Greater food self-sufficiency and less reliance on imports', answer: 'benefit' },
+  { id: 's6', text: 'Gains concentrated in irrigated, well-connected regions', answer: 'cost' },
+  { id: 's7', text: 'Multiple cropping increased annual production', answer: 'benefit' },
+  { id: 's8', text: 'Farms became larger and more consolidated, squeezing out smallholders', answer: 'cost' },
 ];
